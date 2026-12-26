@@ -1,0 +1,188 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() &&
+             request.auth.token.email is string &&
+             request.auth.token.email_verified == true;
+    }
+
+    function authEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function isPortalAdmin() {
+      return isVerifiedEmail() && authEmailLower() == 'ryaid002211@gmail.com';
+    }
+
+    function isValidDateString(s) {
+      return s is string && (s.size() == 0 || s.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
+    }
+
+    function isValidEmailString(s) {
+      return s is string && s.size() >= 5 && s.size() <= 120 && s.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidPortalApp(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             (!('icon' in data) || (data.icon is string && data.icon.size() <= 16)) &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 300)) &&
+             isValidEmailString(data.developerEmail) &&
+             data.developerEmail == data.developerEmail.lower() &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidLicense(data) {
+      return isValidId(data.appKey) &&
+             isValidId(data.deviceCode) &&
+             data.deviceModel is string && data.deviceModel.size() >= 1 && data.deviceModel.size() <= 120 &&
+             (!('ownerName' in data) || (data.ownerName is string && data.ownerName.size() <= 120)) &&
+             data.ownerUid is string && data.ownerUid.size() <= 128 &&
+             isValidEmailString(data.developerEmail) &&
+             data.developerEmail == data.developerEmail.lower() &&
+             data.status in ['active', 'stopped', 'blocked', 'trial'] &&
+             isValidDateString(data.startDate) &&
+             isValidDateString(data.endDate) &&
+             data.usedCount is int && data.usedCount >= 0 && data.usedCount <= 100000000 &&
+             data.maxCount is int && data.maxCount >= 0 && data.maxCount <= 100000000 &&
+             (!('activationKey' in data) || (data.activationKey is string && data.activationKey.size() <= 80)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isLicenseDeveloper(data) {
+      return isPortalAdmin() || (isVerifiedEmail() && data.developerEmail == authEmailLower());
+    }
+
+    match /portalApps/{appKey} {
+      allow get: if isPortalAdmin() ||
+                    (isValidId(appKey) && isVerifiedEmail() && existing().developerEmail == authEmailLower());
+
+      allow list: if isPortalAdmin() ||
+                     (isVerifiedEmail() && existing().developerEmail == authEmailLower());
+
+      allow create: if isPortalAdmin() &&
+                       isValidId(appKey) &&
+                       incoming().keys().hasAll(['name', 'title', 'developerEmail', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['name', 'title', 'icon', 'description', 'developerEmail', 'createdAt', 'updatedAt']) &&
+                       isValidPortalApp(incoming());
+
+      allow update: if isPortalAdmin() &&
+                       isValidId(appKey) &&
+                       isValidPortalApp(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'title', 'icon', 'description', 'developerEmail', 'updatedAt']);
+
+      allow delete: if isPortalAdmin() && isValidId(appKey);
+    }
+
+    match /licenses/{licenseId} {
+      allow get: if isValidId(licenseId) && isSignedIn() && (
+                    isPortalAdmin() ||
+                    (isVerifiedEmail() && existing().developerEmail == authEmailLower()) ||
+                    existing().ownerUid == request.auth.uid ||
+                    existing().ownerUid == ''
+                  );
+
+      allow list: if isPortalAdmin() ||
+                     (isVerifiedEmail() && existing().developerEmail == authEmailLower()) ||
+                     (isSignedIn() && existing().ownerUid == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(licenseId) &&
+                       incoming().keys().hasAll([
+                         'appKey', 'deviceCode', 'deviceModel', 'ownerUid',
+                         'developerEmail', 'status', 'startDate', 'endDate',
+                         'usedCount', 'maxCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'appKey', 'deviceCode', 'deviceModel', 'ownerName', 'ownerUid',
+                         'developerEmail', 'status', 'startDate', 'endDate',
+                         'usedCount', 'maxCount', 'activationKey', 'createdAt', 'updatedAt'
+                       ]) &&
+                       licenseId == incoming().appKey + '_' + incoming().deviceCode &&
+                       isValidLicense(incoming()) &&
+                       (
+                         // Portal admin or assigned app developer can create any valid license state
+                         isPortalAdmin() ||
+                         (
+                           isVerifiedEmail() &&
+                           incoming().developerEmail == authEmailLower() &&
+                           exists(/databases/$(database)/documents/portalApps/$(incoming().appKey)) &&
+                           get(/databases/$(database)/documents/portalApps/$(incoming().appKey)).data.developerEmail == authEmailLower()
+                         ) ||
+                         // Android device self-registers ONLY as a trial owned by current user
+                         (
+                           incoming().ownerUid == request.auth.uid &&
+                           incoming().status == 'trial' &&
+                           incoming().usedCount == 0 &&
+                           incoming().maxCount <= 250 &&
+                           incoming().developerEmail == 'ryaid002211@gmail.com' &&
+                           (!('activationKey' in incoming()) || incoming().activationKey == '')
+                         )
+                       );
+
+      allow update: if isSignedIn() &&
+                       isValidId(licenseId) &&
+                       isValidLicense(incoming()) &&
+                       incoming().appKey == existing().appKey &&
+                       incoming().deviceCode == existing().deviceCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Admin / authorized developer manages license fields
+                         (
+                           isLicenseDeveloper(existing()) &&
+                           (isPortalAdmin() || incoming().developerEmail == existing().developerEmail) &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'deviceModel', 'ownerName', 'ownerUid', 'developerEmail',
+                             'status', 'startDate', 'endDate', 'usedCount', 'maxCount',
+                             'activationKey', 'updatedAt'
+                           ])
+                         ) ||
+                         // Action 2: Device claims a pre-registered unclaimed license
+                         (
+                           existing().ownerUid == '' &&
+                           incoming().ownerUid == request.auth.uid &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'ownerUid', 'deviceModel', 'updatedAt'
+                           ])
+                         ) ||
+                         // Action 3: Bound device updates its model label or monotonic usage count
+                         (
+                           existing().ownerUid == request.auth.uid &&
+                           incoming().ownerUid == existing().ownerUid &&
+                           incoming().usedCount >= existing().usedCount &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'deviceModel', 'usedCount', 'updatedAt'
+                           ])
+                         )
+                       );
+
+      allow delete: if isValidId(licenseId) && isLicenseDeveloper(existing());
+    }
+  }
+}

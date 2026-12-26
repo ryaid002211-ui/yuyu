@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f83"><title>بوابة المطورين</title>
+<style>
+:root{--blue:#124b98;--deep:#0b2c5c;--bg:#f3f6fb;--ink:#223047;--muted:#718096;--line:#dce4ef;--green:#168258;--red:#bd4545;--orange:#ad5c13}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}.screen{min-height:100vh}
+.portal{background:radial-gradient(circle at 15% 10%,#2c66ad 0,#153f7d 34%,#0b2855 100%);padding:38px 18px;display:flex;align-items:center;justify-content:center}
+.portal-inner{width:min(1020px,100%)}.portal-head{text-align:center;color:#fff;margin-bottom:28px}.logo{width:66px;height:66px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff3b;display:grid;place-items:center;margin:0 auto 15px;font-size:32px}.portal-head h1{font-size:29px;margin:0 0 9px}.portal-head p{color:#d3e1f4;margin:0;font-size:14px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.app-card{background:#fff;border:1px solid #ffffff70;border-radius:19px;padding:24px 20px;min-height:245px;box-shadow:0 18px 45px #071c3d35;display:flex;flex-direction:column;align-items:flex-start}.app-icon{width:53px;height:53px;border-radius:15px;background:#eaf1fc;color:#164b92;display:grid;place-items:center;font-size:25px;margin-bottom:17px}.app-card h2{font-size:19px;margin:0 0 9px}.app-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 18px}.app-card button{margin-top:auto;width:100%;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;font-weight:bold}.app-card button:hover{background:#0d3a7c}
+.login-screen{background:linear-gradient(145deg,#edf2f9,#f8faff);display:flex;align-items:center;justify-content:center;padding:20px}.login-box{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:0 18px 50px #18345b16}.back{border:0;background:transparent;color:#53647a;padding:0;margin-bottom:20px}.login-brand{text-align:center;margin-bottom:22px}.login-brand .app-icon{margin:0 auto 12px}.login-brand h2{margin:0 0 7px;font-size:21px}.login-brand p{margin:0;color:var(--muted);font-size:12px}.field{margin:14px 0}.field label{display:block;font-size:12px;color:#5e6d80;margin-bottom:7px}.field input{height:46px;width:100%;border:1px solid #d7e0eb;border-radius:9px;padding:0 12px;outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #124b9814}.login-btn{width:100%;height:46px;background:var(--blue);color:white;border:0;border-radius:10px;font-weight:bold;margin-top:8px}.login-hint{font-size:11px;color:#8a96a5;line-height:1.7;margin-top:16px;text-align:center}.error{font-size:12px;color:var(--red);margin-top:10px;min-height:17px}
+.dashboard{background:#f3f6fb;min-height:100vh}.dash-top{height:67px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}.dash-brand{display:flex;align-items:center;gap:11px;font-weight:bold}.dash-brand .app-icon{width:38px;height:38px;margin:0;font-size:18px;border-radius:11px}.top-actions{display:flex;align-items:center;gap:9px}.top-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:#46566b;font-size:12px}
+.wrap{max-width:1450px;margin:auto;padding:22px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.heading h1{font-size:22px;margin:0 0 6px}.heading p{font-size:12px;color:var(--muted);margin:0}.primary{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}.outline{background:white;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:#34445a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:26px;margin-top:8px}
+.filters{display:flex;gap:9px;background:white;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:12px}.control{height:41px;border:1px solid var(--line);border-radius:8px;padding:0 11px;background:#fff;color:var(--ink)}.filters input{flex:1;min-width:130px}
+.bulk{display:none;align-items:center;gap:8px;background:#e8f0ff;border:1px solid #cbdcf7;padding:10px;border-radius:9px;margin-bottom:10px;font-size:12px}.bulk.show{display:flex}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.table-title{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:bold;font-size:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th{background:#f0f4fa;color:#5b6b80;font-size:12px;text-align:right;padding:13px}td{padding:13px;border-top:1px solid #edf0f4;font-size:12px}td small{display:block;color:#7a8798;margin-top:5px;direction:ltr;text-align:right}.pill{display:inline-block;padding:5px 9px;border-radius:18px;font-size:11px}.active{background:#e1f4e9;color:#16744b}.stopped{background:#edf0f4;color:#5e6875}.blocked{background:#ffebeb;color:#b13c3c}.trial{background:#fff2db;color:#95600f}.actions{display:flex;gap:5px}.actions button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;font-size:11px}
+.overlay{position:fixed;inset:0;background:#101827a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.overlay.show{display:flex}.modal{background:#fff;border-radius:17px;padding:22px;width:min(620px,100%);max-height:92vh;overflow:auto}.modal h2{font-size:19px;margin:0 0 17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formfield label{display:block;color:#68778a;font-size:12px;margin-bottom:6px}.formfield input,.formfield select{height:41px;width:100%;border:1px solid var(--line);border-radius:8px;padding:0 10px}.modal-actions{display:flex;gap:9px;margin-top:18px}.details{background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:13px;line-height:2}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;color:white;padding:11px 17px;border-radius:9px;display:none;z-index:20;font-size:12px}.toast.show{display:block}
+@media(max-width:850px){.apps{grid-template-columns:1fr;max-width:480px;margin:auto}.app-card{min-height:205px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.portal{padding:25px 13px}.portal-head h1{font-size:23px}.app-card{padding:18px;min-height:185px}.dash-top{height:57px;padding:0 11px}.dash-brand{font-size:13px}.top-actions button{font-size:11px;padding:7px}.wrap{padding:13px 9px}.heading h1{font-size:18px}.heading p{font-size:11px}.heading .primary{font-size:11px;padding:9px}.filters{flex-wrap:wrap}.filters input{flex-basis:100%}.filters select{flex:1}.formgrid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<section id="portal" class="screen portal">
+ <div class="portal-inner">
+  <header class="portal-head"><div class="logo">◈</div><h1>بوابة المطورين</h1><p>اختر البرنامج للدخول إلى لوحة إدارة أجهزته وتراخيصه</p></header>
+  <div class="apps">
+   <article class="app-card"><div class="app-icon">▣</div><h2>مطور برنامج الاداري برو</h2><p>إدارة أجهزة برنامج الاداري برو، ومتابعة التفعيل والاشتراكات وحدود الاستخدام.</p><button data-app="adminpro">الدخول إلى المطور ←</button></article>
+   <article class="app-card"><div class="app-icon">▤</div><h2>مطور برنامج الاداري الشامل</h2><p>لوحة مستقلة للتحكم بأجهزة الاداري الشامل وتراخيص عملائه.</p><button data-app="adminplus">الدخول إلى المطور ←</button></article>
+   <article class="app-card"><div class="app-icon">◈</div><h2>مطور برنامج اليافعي سوفت</h2><p>إدارة أجهزة اليافعي سوفت وتفعيلها وإيقافها ومتابعة فتراتها.</p><button data-app="yafai">الدخول إلى المطور ←</button></article>
+   <article class="app-card add-card"><div class="app-icon">＋</div><h2>إضافة برنامج مطور</h2><p>إنشاء لوحة مستقلة لبرنامج جديد وربط البرنامج ببريد حساب Google المعتمد للمطور في Firebase.</p><button id="openAddProgram">＋ إضافة برنامج</button></article>
+  </div>
+  <p style="color:#d6e4f7;text-align:center;font-size:11px;line-height:1.8;margin:20px auto 0">تنبيه: يلزم إدخال إعدادات Firebase ونشر وظيفة التحقق على الخادم قبل استخدام البوابة فعلياً.</p>
+ </div>
+</section>
+<section id="login" class="screen login-screen hidden">
+ <div class="login-box">
+  <button class="back" id="backPortal">← العودة إلى البرامج</button>
+  <div class="login-brand">
+   <div class="app-icon">♙</div>
+   <h2 id="loginTitle">تسجيل دخول المطور</h2>
+   <p>سجّل الدخول باستخدام حساب Google المعتمد لهذا البرنامج</p>
+  </div>
+  <button type="button" class="login-btn" id="googleLogin" style="display:flex;align-items:center;justify-content:center;gap:12px">
+   <span style="font-size:22px;background:#fff;color:#2450aa;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-weight:bold">G</span>
+   تسجيل دخول المطور عبر Google
+  </button>
+  <div class="error" id="loginError" role="status"></div>
+  <div class="login-hint">سيتم التحقق من حساب Google وصلاحية المطور لهذا البرنامج. لا تُدخل كلمة المرور داخل هذه الصفحة؛ ستتم المصادقة عبر نافذة Google الآمنة.</div>
+ </div>
+</section>
+<section id="dashboard" class="screen dashboard hidden">
+ <header class="dash-top"><div class="dash-brand"><div class="app-icon">◈</div><span id="dashName">لوحة المطور</span></div><div class="top-actions"><button id="switchApp">تغيير البرنامج</button><button id="logout">تسجيل الخروج</button></div></header>
+ <div class="wrap">
+  <div class="heading"><div><h1 id="dashTitle">إدارة الأجهزة</h1><p>هذه لوحة مستقلة لأجهزة البرنامج المحدد.</p></div><button class="primary" id="addDevice">＋ إضافة جهاز</button></div>
+  <div class="stats"><div class="stat"><small>إجمالي الأجهزة</small><b id="total">0</b></div><div class="stat"><small>مفعلة</small><b id="activeN">0</b></div><div class="stat"><small>موقوفة / محظورة</small><b id="stoppedN">0</b></div><div class="stat"><small>تجريبية</small><b id="trialN">0</b></div></div>
+  <div class="filters"><input class="control" id="search" placeholder="بحث بكود الجهاز أو الطراز أو العميل..."><select class="control" id="filter"><option value="all">كل الحالات</option><option value="active">مفعل</option><option value="stopped">موقوف</option><option value="blocked">محظور</option><option value="trial">تجريبي</option></select><button class="outline" id="reset">إعادة ضبط</button></div>
+  <div class="bulk" id="bulk"><b id="picked">0</b> أجهزة محددة <button class="outline" data-bulk="active">تفعيل المحدد</button><button class="outline" data-bulk="stopped">إيقاف المحدد</button><button class="outline" data-bulk="blocked">حظر المحدد</button><button class="outline" id="unpick">إلغاء</button></div>
+  <div class="tablebox"><div class="table-title">قائمة أجهزة البرنامج <span id="shown" style="float:left;color:#788596;font-weight:normal"></span></div><div class="scroll"><table><thead><tr><th><input type="checkbox" id="all"></th><th>الجهاز / كود الجهاز</th><th>العميل</th><th>الحالة</th><th>الفترة</th><th>السندات</th><th>إجراءات</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+ </div>
+</section>
+<div class="overlay" id="formOverlay"><section class="modal"><h2 id="formTitle">إضافة جهاز</h2><div class="formgrid">
+ <div class="formfield"><label>كود الجهاز</label><input id="fCode"></div><div class="formfield"><label>اسم الجهاز / الطراز</label><input id="fName"></div>
+ <div class="formfield"><label>اسم العميل</label><input id="fOwner"></div><div class="formfield"><label>حالة الجهاز</label><select id="fStatus"><option value="active">مفعل</option><option value="stopped">موقوف</option><option value="blocked">محظور</option><option value="trial">تجريبي</option></select></div>
+ <div class="formfield"><label>بداية الاشتراك</label><input type="date" id="fStart"></div><div class="formfield"><label>نهاية الاشتراك</label><input type="date" id="fEnd"></div>
+ <div class="formfield"><label>السندات المستخدمة</label><input type="number" id="fUsed" value="0"></div><div class="formfield"><label>الحد الأقصى للسندات</label><input type="number" id="fMax" value="250"></div>
+ </div><div class="modal-actions"><button class="primary" id="saveDevice">حفظ الجهاز</button><button class="outline" id="cancelForm">إلغاء</button></div></section></div>
+<div class="overlay" id="detailOverlay"><section class="modal"><h2>تفاصيل الجهاز</h2><div class="details" id="detailText"></div><div class="modal-actions" id="detailActions"></div><div class="modal-actions"><button class="outline" id="closeDetails">إغلاق</button></div></section></div>
+<div class="overlay" id="addProgramOverlay"><section class="modal"><h2>إضافة برنامج مطور جديد</h2><div class="formgrid">
+ <div class="formfield"><label>اسم البرنامج</label><input id="newProgramName" placeholder="اكتب اسم البرنامج"></div>
+ 
+ <div class="formfield"><label>البريد الإلكتروني للمطور</label><input id="newDeveloperEmail" type="email" placeholder="developer@example.com"></div>
+ 
+ </div><p style="font-size:11px;color:#778496;line-height:1.8">سيكون لكل برنامج جديد حساب مطور ولوحة أجهزة مستقلة. ربط البريد والتحقق منه فعلياً يتطلب Firebase Authentication.</p>
+ <div class="modal-actions"><button class="primary" id="createProgram">إنشاء البرنامج</button><button class="outline" id="cancelAddProgram">إلغاء</button></div></section></div>
+<div class="toast" id="toast"></div>
+<script>
+const apps={
+ adminpro:{name:"الاداري برو",title:"مطور برنامج الاداري برو",users:[{u:"adminpro",p:"ChangeMe-1"}]},
+ adminplus:{name:"الاداري الشامل",title:"مطور برنامج الاداري الشامل",users:[{u:"adminplus",p:"ChangeMe-2"}]},
+ yafai:{name:"اليافعي سوفت",title:"مطور برنامج اليافعي سوفت",users:[{u:"yafai",p:"ChangeMe-3"}]}
+};
+const demo={
+ adminpro:[{code:"AP-1052-CC80",name:"HONOR HEY3-W00",owner:"عميل الاداري برو 1",status:"active",start:"2026-12-21",end:"2027-12-21",used:90,max:250},{code:"AP-28C2-3269",name:"LT_mobile LT E18",owner:"عميل الاداري برو 2",status:"trial",start:"2026-12-26",end:"2027-01-25",used:40,max:250}],
+ adminplus:[{code:"AS-391A-8820",name:"Samsung Galaxy A54",owner:"عميل الاداري الشامل",status:"active",start:"2026-11-01",end:"2027-11-01",used:85,max:500}],
+ yafai:[{code:"YS-E052-D215",name:"HONOR HEY3-W00",owner:"عميل اليافعي سوفت 1",status:"active",start:"2026-12-21",end:"2027-12-21",used:250,max:250},{code:"YS-C8C2-DFE1",name:"LT_mobile LT E18",owner:"عميل اليافعي سوفت 2",status:"trial",start:"2026-12-26",end:"2027-01-25",used:40,max:250}]
+};
+let currentApp=null,db={},editing=null,currentDevice=null,selected=new Set();
+Object.keys(apps).forEach(k=>db[k]=demo[k].map(x=>({...x})));
+let customCredentials={};
+const $=id=>document.getElementById(id),labels={active:"مفعل",stopped:"موقوف",blocked:"محظور",trial:"تجريبي"};
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function show(id){['portal','login','dashboard'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function openAppLogin(appId){
+ currentApp=appId;
+ $('loginTitle').textContent=apps[currentApp].title;
+ $('loginError').textContent='';
+ $('googleLogin').disabled=false;
+ $('googleLogin').textContent='G　 تسجيل دخول المطور عبر Google';
+ show('login');
+}
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>openAppLogin(b.dataset.app));
+$('backPortal').onclick=()=>show('portal');
+$('googleLogin').onclick=async()=>{
+ $('loginError').textContent='';
+ if(!window.firebaseAuthReady){
+  $('loginError').textContent='لم يتم إعداد Firebase بعد. أضف إعدادات مشروعك وفعّل Google ضمن Authentication.';
+  return;
+ }
+ $('googleLogin').disabled=true;
+ $('googleLogin').textContent='جارٍ التحقق من حساب Google...';
+ try{
+  window.currentDeveloperApp=currentApp;
+  await window.googleDeveloperLogin();
+  enterDashboard();
+ }catch(err){
+  console.error(err);
+  $('loginError').textContent=err.message==='not-authorized'
+   ?'هذا الحساب غير مصرح له بإدارة هذا البرنامج.'
+   :'تعذر تسجيل الدخول عبر Google. تحقق من إعدادات Firebase وحاول مرة أخرى.';
+ }finally{
+  $('googleLogin').disabled=false;
+  $('googleLogin').textContent='G　 تسجيل دخول المطور عبر Google';
+ }
+};
+function enterDashboard(){selected.clear();$('dashName').textContent='مطور '+apps[currentApp].name;$('dashTitle').textContent='إدارة أجهزة '+apps[currentApp].name;show('dashboard');draw()}
+$('logout').onclick=()=>{currentApp=null;show('portal')};$('switchApp').onclick=()=>{currentApp=null;show('portal')};
+function list(){let q=$('search').value.toLowerCase().trim(),f=$('filter').value;return db[currentApp].filter(d=>(!q||[d.code,d.name,d.owner].join(' ').toLowerCase().includes(q))&&(f==='all'||d.status===f))}
+function fmt(s){return s?new Date(s+'T00:00:00').toLocaleDateString('en-GB').replaceAll('/','-'):'—'}
+function draw(){let arr=db[currentApp],l=list();$('total').textContent=arr.length;$('activeN').textContent=arr.filter(d=>d.status==='active').length;$('stoppedN').textContent=arr.filter(d=>['stopped','blocked'].includes(d.status)).length;$('trialN').textContent=arr.filter(d=>d.status==='trial').length;$('shown').textContent=l.length+' جهاز';$('rows').innerHTML=l.map(d=>`<tr><td><input type="checkbox" class="pick" data-code="${d.code}" ${selected.has(d.code)?'checked':''}></td><td><b>${d.name}</b><small>${d.code}</small></td><td>${d.owner||'—'}</td><td><span class="pill ${d.status}">${labels[d.status]}</span></td><td>${fmt(d.start)}<small>إلى ${fmt(d.end)}</small></td><td>${d.used} / ${d.max}</td><td class="actions"><button data-action="view" data-code="${d.code}">عرض</button><button data-action="edit" data-code="${d.code}">تعديل</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:30px">لا توجد أجهزة</td></tr>';$('bulk').classList.toggle('show',selected.size>0);$('picked').textContent=selected.size;document.querySelectorAll('.pick').forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.code):selected.delete(c.dataset.code);draw()})}
+function openForm(d){editing=d||null;$('formTitle').textContent=d?'تعديل الجهاز':'إضافة جهاز جديد';$('fCode').value=d?.code||'';$('fCode').disabled=!!d;$('fName').value=d?.name||'';$('fOwner').value=d?.owner||'';$('fStatus').value=d?.status||'active';$('fStart').value=d?.start||new Date().toISOString().slice(0,10);$('fEnd').value=d?.end||'';$('fUsed').value=d?.used??0;$('fMax').value=d?.max??250;$('formOverlay').classList.add('show')}
+function closeForm(){$('formOverlay').classList.remove('show');$('fCode').disabled=false}
+$('addDevice').onclick=()=>openForm();$('cancelForm').onclick=closeForm;
+$('saveDevice').onclick=()=>{let code=$('fCode').value.trim();if(!code||!$('fName').value.trim())return alert('أدخل كود الجهاز واسم الجهاز.');if(!editing&&db[currentApp].some(d=>d.code===code))return alert('كود الجهاز موجود مسبقاً.');let v={code,name:$('fName').value.trim(),owner:$('fOwner').value.trim(),status:$('fStatus').value,start:$('fStart').value,end:$('fEnd').value,used:+$('fUsed').value,max:+$('fMax').value};if(editing)Object.assign(editing,v);else db[currentApp].unshift(v);closeForm();draw();toast('تم الحفظ في النسخة التجريبية.')};
+function details(d){currentDevice=d;$('detailText').innerHTML=`كود الجهاز: <b>${d.code}</b><br>اسم الجهاز: ${d.name}<br>العميل: ${d.owner||'—'}<br>الحالة: ${labels[d.status]}<br>الفترة: ${fmt(d.start)} إلى ${fmt(d.end)}<br>السندات: ${d.used} من ${d.max}`;$('detailActions').innerHTML='<button class="primary" data-status="active">تفعيل</button><button class="outline" data-status="stopped">إيقاف</button><button class="outline" data-status="blocked">حظر</button><button class="outline" id="editDevice">تعديل</button>';$('detailOverlay').classList.add('show');$('detailActions').querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{d.status=b.dataset.status;draw();details(d);toast('تم تغيير الحالة محلياً.')});$('editDevice').onclick=()=>{$('detailOverlay').classList.remove('show');openForm(d)}}
+$('rows').onclick=e=>{let b=e.target.closest('[data-action]');if(!b)return;let d=db[currentApp].find(x=>x.code===b.dataset.code);b.dataset.action==='edit'?openForm(d):details(d)};
+$('closeDetails').onclick=()=>$('detailOverlay').classList.remove('show');
+document.querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>{db[currentApp].filter(d=>selected.has(d.code)).forEach(d=>d.status=b.dataset.bulk);selected.clear();draw();toast('تم تحديث الأجهزة المحددة محلياً.')});
+$('unpick').onclick=()=>{selected.clear();draw()};$('all').onchange=e=>{list().forEach(d=>e.target.checked?selected.add(d.code):selected.delete(d.code));draw()};
+$('search').oninput=draw;$('filter').onchange=draw;$('reset').onclick=()=>{$('search').value='';$('filter').value='all';draw()};
+$('openAddProgram').onclick=()=>{$('newProgramName').value='';$('newDeveloperEmail').value='';$('addProgramOverlay').classList.add('show')};
+$('cancelAddProgram').onclick=()=>$('addProgramOverlay').classList.remove('show');
+$('createProgram').onclick=()=>{
+ const name=$('newProgramName').value.trim(),email=$('newDeveloperEmail').value.trim().toLowerCase();
+ if(!name||!email){alert('أدخل اسم البرنامج والبريد الإلكتروني لحساب Google الخاص بالمطور.');return}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert('أدخل بريداً إلكترونياً صحيحاً.');return}
+ if(Object.values(customCredentials).some(c=>c.email===email)||Object.values(apps).some(a=>a.users.some(x=>x.email===email))){alert('هذا البريد الإلكتروني مستخدم بالفعل.');return}
+ const id='custom_'+Date.now().toString(36);
+ apps[id]={name,title:'مطور برنامج '+name,users:[{u:email,email}]};db[id]=[];
+ customCredentials[id]={u:email,email};
+ const card=document.createElement('article');card.className='app-card';
+ const icon=document.createElement('div');icon.className='app-icon';icon.textContent='▣';
+ const h=document.createElement('h2');h.textContent='مطور برنامج '+name;
+ const desc=document.createElement('p');desc.textContent='لوحة مستقلة لإدارة أجهزة البرنامج وتراخيصه. حساب المطور: '+email;
+ const btn=document.createElement('button');btn.textContent='الدخول إلى المطور ←';btn.dataset.app=id;
+ btn.onclick=()=>openAppLogin(id);
+ card.append(icon,h,desc,btn);$('portal').querySelector('.apps').appendChild(card);
+ $('addProgramOverlay').classList.remove('show');toast('تمت إضافة البرنامج في النسخة التجريبية.');
+};
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
+
+// أدخل إعدادات Firebase Web App العامة من إعدادات مشروعك.
+// لا تضع Service Account أو مفاتيح Admin SDK أو أسرار الخادم في هذا الملف.
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_FIREBASE_APP_ID"
+};
+
+let auth = null;
+let functions = null;
+let provider = null;
+window.firebaseAuthReady = false;
+
+if (firebaseConfig.apiKey !== "YOUR_FIREBASE_WEB_API_KEY") {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  functions = getFunctions(app);
+  provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  window.firebaseAuthReady = true;
+}
+
+window.googleDeveloperLogin = async () => {
+  if (!window.firebaseAuthReady) throw new Error("Firebase config missing");
+  const result = await signInWithPopup(auth, provider);
+
+  // يجب نشر Cloud Function باسم verifyDeveloperAccess للتحقق من صلاحية
+  // هذا البريد لهذا البرنامج على الخادم قبل السماح بعرض لوحة الأجهزة.
+  const verify = httpsCallable(functions, "verifyDeveloperAccess");
+  const response = await verify({ appKey: window.currentDeveloperApp });
+
+  if (!response.data || response.data.authorized !== true) {
+    await signOut(auth);
+    throw new Error("not-authorized");
+  }
+  return result.user;
+};
+</script>
+
+</body></html>

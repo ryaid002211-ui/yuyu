@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f83">
+<title>بوابة المطورين — لوحة التحكم</title>
+<style>
+:root{--blue:#124b98;--deep:#0b2c5c;--bg:#f3f6fb;--ink:#223047;--muted:#718096;--line:#dce4ef;--green:#168258;--red:#bd4545;--orange:#ad5c13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.hidden{display:none!important}
+.screen{min-height:100vh}
+.portal{background:radial-gradient(circle at 15% 10%,#2c66ad 0,#153f7d 34%,#0b2855 100%);padding:38px 18px;display:flex;align-items:center;justify-content:center}
+.portal-inner{width:min(1040px,100%)}
+.portal-head{text-align:center;color:#fff;margin-bottom:28px}
+.logo{width:66px;height:66px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff3b;display:grid;place-items:center;margin:0 auto 15px;font-size:32px}
+.portal-head h1{font-size:29px;margin:0 0 9px}
+.portal-head p{color:#d3e1f4;margin:0;font-size:14px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff1c;border:1px solid #ffffff35;color:#e9f3ff;padding:6px 14px;border-radius:999px;font-size:12px;margin-top:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:17px}
+.app-card{background:#fff;border:1px solid #ffffff70;border-radius:19px;padding:24px 20px;min-height:240px;box-shadow:0 18px 45px #071c3d35;display:flex;flex-direction:column;align-items:flex-start}
+.app-card.featured{border:2px solid #34d399}
+.app-icon{width:53px;height:53px;border-radius:15px;background:#eaf1fc;color:#164b92;display:grid;place-items:center;font-size:25px;margin-bottom:17px}
+.app-card.featured .app-icon{background:#e4f7ee;color:#168258}
+.app-card h2{font-size:18px;margin:0 0 9px}
+.app-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 18px}
+.app-badge{font-size:10px;background:#e4f7ee;color:#168258;padding:3px 9px;border-radius:999px;margin-bottom:10px;font-weight:bold}
+.app-card button{margin-top:auto;width:100%;border:0;border-radius:10px;padding:12px;background:var(--blue);color:#fff;font-weight:bold}
+.app-card button:hover{background:#0d3a7c}
+.add-card{border:2px dashed #ffffff75;background:#f8fbff}
+.login-screen{background:linear-gradient(145deg,#edf2f9,#f8faff);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:min(450px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:27px;box-shadow:0 18px 50px #18345b16}
+.back{border:0;background:transparent;color:#53647a;padding:0;margin-bottom:20px;font-weight:bold}
+.login-brand{text-align:center;margin-bottom:22px}
+.login-brand .app-icon{margin:0 auto 12px}
+.login-brand h2{margin:0 0 7px;font-size:21px}
+.login-brand p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.login-btn{width:100%;height:48px;background:var(--blue);color:white;border:0;border-radius:10px;font-weight:bold;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px}
+.login-btn:hover{background:#0d3a7c}
+.g-badge{font-size:18px;background:#fff;color:#2450aa;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:bold}
+.login-hint{font-size:11px;color:#738096;line-height:1.8;margin-top:16px;text-align:center}
+.error{font-size:12px;color:var(--red);margin-top:12px;min-height:18px;text-align:center;line-height:1.6}
+.dashboard{background:#f3f6fb;min-height:100vh}
+.dash-top{min-height:67px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px 22px;gap:10px;flex-wrap:wrap}
+.dash-brand{display:flex;align-items:center;gap:11px;font-weight:bold}
+.dash-brand .app-icon{width:38px;height:38px;margin:0;font-size:18px;border-radius:11px}
+.user-chip{font-size:11px;color:#4a5a70;background:#f0f4fa;padding:6px 10px;border-radius:999px;direction:ltr}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:#46566b;font-size:12px}
+.wrap{max-width:1450px;margin:auto;padding:22px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+.heading h1{font-size:22px;margin:0 0 6px}
+.heading p{font-size:12px;color:var(--muted);margin:0}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
+.success{background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 13px;font-weight:bold}
+.danger{background:var(--red);color:#fff;border:0;border-radius:9px;padding:9px 13px;font-weight:bold}
+.outline{background:white;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:#34445a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+.stat small{color:var(--muted);font-size:11px}
+.stat b{display:block;font-size:26px;margin-top:8px}
+.filters{display:flex;gap:9px;background:white;border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:12px;flex-wrap:wrap}
+.control{height:41px;border:1px solid var(--line);border-radius:8px;padding:0 11px;background:#fff;color:var(--ink)}
+.filters input{flex:1;min-width:160px}
+.bulk{display:none;align-items:center;gap:8px;background:#e8f0ff;border:1px solid #cbdcf7;padding:10px;border-radius:9px;margin-bottom:10px;font-size:12px;flex-wrap:wrap}
+.bulk.show{display:flex}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.table-title{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:bold;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:920px}
+th{background:#f0f4fa;color:#5b6b80;font-size:12px;text-align:right;padding:13px}
+td{padding:13px;border-top:1px solid #edf0f4;font-size:12px;vertical-align:middle}
+td small{display:block;color:#7a8798;margin-top:5px;direction:ltr;text-align:right}
+.code-mono{font-family:Consolas,monospace;direction:ltr;display:inline-block}
+.pill{display:inline-block;padding:5px 9px;border-radius:18px;font-size:11px;font-weight:bold}
+.active{background:#e1f4e9;color:#16744b}
+.stopped{background:#edf0f4;color:#5e6875}
+.blocked{background:#ffebeb;color:#b13c3c}
+.trial{background:#fff2db;color:#95600f}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
+.actions button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;font-size:11px}
+.overlay{position:fixed;inset:0;background:#101827a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:17px;padding:22px;width:min(650px,100%);max-height:92vh;overflow:auto}
+.modal h2{font-size:19px;margin:0 0 17px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formfield label{display:block;color:#68778a;font-size:12px;margin-bottom:6px}
+.formfield input,.formfield select{height:41px;width:100%;border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.key-row{display:flex;gap:6px}
+.key-row input{flex:1;direction:ltr;font-family:Consolas,monospace}
+.modal-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.details{background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;line-height:2.1}
+.detail-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e5ebf3;padding:4px 0}
+.detail-row:last-child{border-bottom:0}
+.detail-row span{color:#64748b}
+.detail-row strong{color:#1e293b;direction:ltr;text-align:left}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;color:white;padding:11px 17px;border-radius:9px;display:none;z-index:20;font-size:12px;max-width:92vw;text-align:center}
+.toast.show{display:block}
+.note-box{background:#f0f7ff;border:1px solid #cce0fb;border-radius:10px;padding:10px 12px;font-size:11px;color:#1e4a80;line-height:1.8;margin-top:12px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.portal{padding:25px 13px}.portal-head h1{font-size:23px}.wrap{padding:13px 9px}.formgrid{grid-template-columns:1fr}.dash-top{padding:8px 12px}}
+</style>
+</head>
+<body>
+
+<section id="portal" class="screen portal">
+ <div class="portal-inner">
+  <header class="portal-head">
+   <div class="logo">◈</div>
+   <h1>بوابة المطورين</h1>
+   <p>لوحة التحكم السحابية المرتبطة مباشرةً بتطبيقاتك وتراخيص العملاء</p>
+   <div class="status-pill"><span class="dot"></span><span id="portalConnText">متصلة بقاعدة البيانات السحابية</span></div>
+  </header>
+  <div id="localOriginWarning" class="note-box hidden" style="margin:0 0 18px;background:#fff7ed;border-color:#fdba74;color:#9a3412;font-size:12px"></div>
+  <div class="apps" id="appsGrid"></div>
+  <p style="color:#d6e4f7;text-align:center;font-size:11px;line-height:1.8;margin:20px auto 0">
+   تسجيل الدخول محمي عبر حساب Google المعتمد والتحقق من البريد الإلكتروني. لا توجد كلمات مرور مخزّنة داخل هذه الصفحة.
+  </p>
+ </div>
+</section>
+
+<section id="login" class="screen login-screen hidden">
+ <div class="login-box">
+  <button class="back" id="backPortal" type="button">← العودة إلى البرامج</button>
+  <div class="login-brand">
+   <div class="app-icon">♙</div>
+   <h2 id="loginTitle">تسجيل دخول المطور</h2>
+   <p>سجّل الدخول باستخدام حساب Google المعتمد لإدارة تراخيص هذا البرنامج</p>
+  </div>
+  <div id="loginOriginWarning" class="note-box hidden" style="margin:0 0 14px;background:#fff7ed;border-color:#fdba74;color:#9a3412;font-size:12px"></div>
+  <button type="button" class="login-btn" id="googleLogin">
+   <span class="g-badge">G</span>
+   <span id="googleLoginLabel">تسجيل دخول المطور عبر Google</span>
+  </button>
+  <button type="button" class="outline hidden" id="googleRedirectLogin" style="width:100%;height:44px;margin-top:8px">
+   المحاولة بطريقة إعادة التوجيه (موصى بها للجوال)
+  </button>
+  <div class="error" id="loginError" role="status"></div>
+  <div class="login-hint">
+   يتم التحقق تلقائياً من صلاحية البريد الإلكتروني في قاعدة البيانات السحابية. لا تشارك ملفات الصلاحيات السرية داخل الصفحة.
+  </div>
+ </div>
+</section>
+
+<section id="dashboard" class="screen dashboard hidden">
+ <header class="dash-top">
+  <div class="dash-brand">
+   <div class="app-icon">◈</div>
+   <span id="dashName">لوحة المطور</span>
+  </div>
+  <div class="top-actions">
+   <span class="user-chip" id="userEmailChip"></span>
+   <button id="switchApp" type="button">تغيير البرنامج</button>
+   <button id="logout" type="button">تسجيل الخروج</button>
+  </div>
+ </header>
+ <div class="wrap">
+  <div class="heading">
+   <div>
+    <h1 id="dashTitle">إدارة الأجهزة</h1>
+    <p id="dashSubtitle">تحديث فوري مباشر مع التطبيقات المرتبطة بهذا البرنامج.</p>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="outline" id="refreshData" type="button">تحديث القائمة</button>
+    <button class="primary" id="addDevice" type="button">＋ إضافة / تفعيل جهاز</button>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><small>إجمالي الأجهزة</small><b id="total">0</b></div>
+   <div class="stat"><small>مفعلة</small><b id="activeN" style="color:#168258">0</b></div>
+   <div class="stat"><small>موقوفة / محظورة</small><b id="stoppedN" style="color:#bd4545">0</b></div>
+   <div class="stat"><small>تجريبية</small><b id="trialN" style="color:#ad5c13">0</b></div>
+  </div>
+
+  <div class="filters">
+   <input class="control" id="search" placeholder="بحث بكود الجهاز أو الطراز أو العميل أو رمز التفعيل...">
+   <select class="control" id="filter">
+    <option value="all">كل الحالات</option>
+    <option value="active">مفعل</option>
+    <option value="stopped">موقوف</option>
+    <option value="blocked">محظور</option>
+    <option value="trial">تجريبي</option>
+   </select>
+   <button class="outline" id="reset" type="button">إعادة ضبط</button>
+  </div>
+
+  <div class="bulk" id="bulk">
+   <b id="picked">0</b> أجهزة محددة
+   <button class="outline" data-bulk="active" type="button">تفعيل المحدد</button>
+   <button class="outline" data-bulk="stopped" type="button">إيقاف المحدد</button>
+   <button class="outline" data-bulk="blocked" type="button">حظر المحدد</button>
+   <button class="outline" id="unpick" type="button">إلغاء</button>
+  </div>
+
+  <div class="tablebox">
+   <div class="table-title">
+    <span>قائمة أجهزة البرنامج</span>
+    <span id="shown" style="color:#788596;font-weight:normal;font-size:12px"></span>
+   </div>
+   <div class="scroll">
+    <table>
+     <thead>
+      <tr>
+       <th><input type="checkbox" id="all" aria-label="تحديد الكل"></th>
+       <th>الجهاز / كود الجهاز</th>
+       <th>العميل</th>
+       <th>الحالة</th>
+       <th>الفترة</th>
+       <th>العمليات / الحد</th>
+       <th>رمز التفعيل</th>
+       <th>إجراءات</th>
+      </tr>
+     </thead>
+     <tbody id="rows"></tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="overlay" id="formOverlay">
+ <section class="modal">
+  <h2 id="formTitle">إضافة جهاز</h2>
+  <div class="formgrid">
+   <div class="formfield">
+    <label for="fCode">كود الجهاز (16 رمز من التطبيق)</label>
+    <input id="fCode" placeholder="مثال: e052d215556408cc" style="direction:ltr;font-family:Consolas,monospace">
+   </div>
+   <div class="formfield">
+    <label for="fName">اسم الجهاز / الطراز</label>
+    <input id="fName" placeholder="مثال: Samsung Galaxy A54">
+   </div>
+   <div class="formfield">
+    <label for="fOwner">اسم العميل</label>
+    <input id="fOwner" placeholder="اسم العميل أو المحل">
+   </div>
+   <div class="formfield">
+    <label for="fStatus">حالة الترخيص</label>
+    <select id="fStatus">
+     <option value="active">مفعل (سنوي / دائم)</option>
+     <option value="trial">تجريبي</option>
+     <option value="stopped">موقوف</option>
+     <option value="blocked">محظور</option>
+    </select>
+   </div>
+   <div class="formfield">
+    <label for="fStart">بداية الاشتراك</label>
+    <input type="date" id="fStart">
+   </div>
+   <div class="formfield">
+    <label for="fEnd">نهاية الاشتراك</label>
+    <input type="date" id="fEnd">
+   </div>
+   <div class="formfield">
+    <label for="fUsed">العمليات المستخدمة</label>
+    <input type="number" min="0" id="fUsed" value="0">
+   </div>
+   <div class="formfield">
+    <label for="fMax">الحد الأقصى (0 = مفتوح بالكامل)</label>
+    <input type="number" min="0" id="fMax" value="0">
+   </div>
+   <div class="formfield" style="grid-column:1 / -1">
+    <label for="fKey">رمز التفعيل اليدوي (اختياري)</label>
+    <div class="key-row">
+     <input id="fKey" placeholder="RYH-XXXX-XXXX">
+     <button type="button" class="outline" id="genKeyBtn">توليد رمز</button>
+    </div>
+   </div>
+  </div>
+  <div class="note-box">
+   لإصدار اشتراك سنوي مفتوح: اختر الحالة «مفعل»، وضع الحد الأقصى <b>0</b>، واختر تاريخ الانتهاء بعد سنة. عند ضغط العميل «تحقق الآن» في التطبيق سيُفعّل فوراً.
+  </div>
+  <div class="modal-actions">
+   <button class="primary" id="saveDevice" type="button">حفظ في السحابة</button>
+   <button class="outline" id="cancelForm" type="button">إلغاء</button>
+  </div>
+ </section>
+</div>
+
+<div class="overlay" id="detailOverlay">
+ <section class="modal">
+  <h2>تفاصيل الجهاز والترخيص</h2>
+  <div class="details" id="detailText"></div>
+  <div class="modal-actions" id="detailActions"></div>
+  <div class="modal-actions">
+   <button class="outline" id="closeDetails" type="button">إغلاق</button>
+  </div>
+ </section>
+</div>
+
+<div class="overlay" id="addProgramOverlay">
+ <section class="modal">
+  <h2>إضافة برنامج مطور جديد</h2>
+  <div class="formgrid">
+   <div class="formfield">
+    <label for="newProgramName">اسم البرنامج</label>
+    <input id="newProgramName" placeholder="اكتب اسم البرنامج">
+   </div>
+   <div class="formfield">
+    <label for="newProgramKey">معرّف البرنامج بالإنجليزية (اختياري)</label>
+    <input id="newProgramKey" placeholder="مثال: smart_pos" style="direction:ltr">
+   </div>
+   <div class="formfield" style="grid-column:1 / -1">
+    <label for="newDeveloperEmail">البريد الإلكتروني لحساب Google للمطور</label>
+    <input id="newDeveloperEmail" type="email" placeholder="developer@gmail.com" style="direction:ltr">
+   </div>
+   <div class="formfield" style="grid-column:1 / -1">
+    <label for="newProgramDesc">وصف مختصر</label>
+    <input id="newProgramDesc" placeholder="لوحة مستقلة لإدارة أجهزة وتراخيص هذا البرنامج">
+   </div>
+  </div>
+  <p style="font-size:11px;color:#778496;line-height:1.8">
+   يتطلب إنشاء البرامج الجديدة تسجيل الدخول بحساب المطور الرئيسي المعتمد في قاعدة البيانات السحابية.
+  </p>
+  <div class="modal-actions">
+   <button class="primary" id="createProgram" type="button">إنشاء وحفظ البرنامج</button>
+   <button class="outline" id="cancelAddProgram" type="button">إلغاء</button>
+  </div>
+ </section>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// إعدادات Firebase Web العامة (لا تضع مفاتيح Service Account أو Admin SDK داخل ملف HTML).
+const firebaseConfig = {
+  apiKey: "AIzaSyBq9UUhGOfys9BMTnJe4uKfq1xT76Ggx50",
+  authDomain: "gen-lang-client-0305594907.firebaseapp.com",
+  projectId: "gen-lang-client-0305594907",
+  storageBucket: "gen-lang-client-0305594907.firebasestorage.app",
+  messagingSenderId: "803658393194",
+  appId: "1:803658393194:web:4116f2e57bbb02b069cc13"
+};
+const FIRESTORE_DATABASE_ID = "ai-studio-android-mmmm-d6c6d0a6-11c2-4fd7-b83c-2b7d3d7fbf42";
+const MASTER_ADMIN_EMAIL = "ryaid002211@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
+
+const DEFAULT_APPS = {
+  adminpro: {
+    name: "الاداري برو",
+    title: "مطور برنامج الاداري برو",
+    icon: "▣",
+    description: "إدارة أجهزة برنامج الاداري برو، ومتابعة التفعيل والاشتراكات وحدود الاستخدام.",
+    developerEmail: MASTER_ADMIN_EMAIL,
+    featured: false
+  },
+  adminplus: {
+    name: "الاداري الشامل",
+    title: "مطور برنامج الاداري الشامل",
+    icon: "▤",
+    description: "اللوحة المباشرة المرتبطة بتطبيق الإداري الشامل للقات وتراخيص عملائه.",
+    developerEmail: MASTER_ADMIN_EMAIL,
+    featured: true
+  },
+  yafai: {
+    name: "اليافعي سوفت",
+    title: "مطور برنامج اليافعي سوفت",
+    icon: "◈",
+    description: "إدارة أجهزة اليافعي سوفت وتفعيلها وإيقافها ومتابعة فتراتها.",
+    developerEmail: MASTER_ADMIN_EMAIL,
+    featured: false
+  }
+};
+
+const LABELS = { active: "مفعل", stopped: "موقوف", blocked: "محظور", trial: "تجريبي" };
+const ID_REGEX = /^[a-zA-Z0-9_\-]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+let apps = { ...DEFAULT_APPS };
+let currentApp = null;
+let currentUser = null;
+let licenses = [];
+let editing = null;
+let currentDevice = null;
+let selected = new Set();
+let unsubscribeLicenses = null;
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+function show(id) {
+  ["portal", "login", "dashboard"].forEach((x) => $(x).classList.toggle("hidden", x !== id));
+}
+
+function todayIso() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function plusDaysIso(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function fmtDate(s) {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return "—";
+  const [y, m, d] = s.split("-");
+  return `${d}-${m}-${y}`;
+}
+
+function generateActivationKey() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (let i = 0; i < 8; i++) {
+    out += chars[bytes[i] % chars.length];
+    if (i === 3) out += "-";
+  }
+  return `RYH-${out}`;
+}
+
+function isMasterAdmin(user) {
+  return Boolean(user && user.emailVerified && user.email && user.email.toLowerCase() === MASTER_ADMIN_EMAIL);
+}
+
+function renderPortalApps() {
+  const grid = $("appsGrid");
+  grid.replaceChildren();
+
+  Object.entries(apps).forEach(([key, item]) => {
+    const card = document.createElement("article");
+    card.className = item.featured ? "app-card featured" : "app-card";
+
+    if (item.featured) {
+      const badge = document.createElement("span");
+      badge.className = "app-badge";
+      badge.textContent = "مرتبط بهذا التطبيق ✓";
+      card.appendChild(badge);
+    }
+
+    const icon = document.createElement("div");
+    icon.className = "app-icon";
+    icon.textContent = item.icon || "▣";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = item.title || `مطور برنامج ${item.name}`;
+
+    const desc = document.createElement("p");
+    desc.textContent = item.description || `لوحة مستقلة لإدارة أجهزة ${item.name} وتراخيص عملائه.`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "الدخول إلى المطور ←";
+    btn.addEventListener("click", () => openAppLogin(key));
+
+    card.append(icon, h2, desc, btn);
+    grid.appendChild(card);
+  });
+
+  // Add new program card
+  const addCard = document.createElement("article");
+  addCard.className = "app-card add-card";
+  const addIcon = document.createElement("div");
+  addIcon.className = "app-icon";
+  addIcon.textContent = "＋";
+  const addTitle = document.createElement("h2");
+  addTitle.textContent = "إضافة برنامج مطور";
+  const addDesc = document.createElement("p");
+  addDesc.textContent = "إنشاء لوحة مستقلة لبرنامج جديد وربطها ببريد حساب Google المعتمد للمطور.";
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.textContent = "＋ إضافة برنامج";
+  addBtn.addEventListener("click", async () => {
+    if (!currentUser) {
+      toast("سجّل الدخول أولاً بحساب المطور الرئيسي لإضافة برنامج جديد.");
+      try {
+        const res = await signInWithPopup(auth, provider);
+        currentUser = res.user;
+        await loadPortalApps();
+      } catch (err) {
+        console.error(err);
+        toast("تعذر تسجيل الدخول عبر Google.");
+        return;
+      }
+    }
+    if (!isMasterAdmin(currentUser)) {
+      toast("إضافة البرامج الجديدة متاحة للمطور الرئيسي فقط.");
+      return;
+    }
+    $("newProgramName").value = "";
+    $("newProgramKey").value = "";
+    $("newDeveloperEmail").value = "";
+    $("newProgramDesc").value = "";
+    $("addProgramOverlay").classList.add("show");
+  });
+  addCard.append(addIcon, addTitle, addDesc, addBtn);
+  grid.appendChild(addCard);
+}
+
+async function loadPortalApps() {
+  apps = { ...DEFAULT_APPS };
+  if (!currentUser || !currentUser.emailVerified) {
+    renderPortalApps();
+    return;
+  }
+  try {
+    const colRef = collection(db, "portalApps");
+    const q = isMasterAdmin(currentUser)
+      ? colRef
+      : query(colRef, where("developerEmail", "==", currentUser.email.toLowerCase()));
+    const snap = await getDocs(q);
+    snap.forEach((docSnap) => {
+      const d = docSnap.data();
+      apps[docSnap.id] = {
+        name: d.name || docSnap.id,
+        title: d.title || `مطور برنامج ${d.name || docSnap.id}`,
+        icon: d.icon || "▣",
+        description: d.description || "",
+        developerEmail: (d.developerEmail || MASTER_ADMIN_EMAIL).toLowerCase(),
+        featured: docSnap.id === "adminplus"
+      };
+    });
+  } catch (err) {
+    console.warn("portalApps load skipped:", err);
+  }
+  renderPortalApps();
+}
+
+function stopLicenseListener() {
+  if (unsubscribeLicenses) {
+    unsubscribeLicenses();
+    unsubscribeLicenses = null;
+  }
+}
+
+async function verifyDeveloperForApp(user, appKey) {
+  if (!user || !user.email || !user.emailVerified) {
+    return false;
+  }
+  const email = user.email.toLowerCase();
+  if (email === MASTER_ADMIN_EMAIL) return true;
+  try {
+    const docSnap = await getDoc(doc(db, "portalApps", appKey));
+    if (!docSnap.exists()) return false;
+    const data = docSnap.data();
+    return (data.developerEmail || "").toLowerCase() === email;
+  } catch (err) {
+    console.warn("verifyDeveloperForApp error:", err);
+    return false;
+  }
+}
+
+async function openAppLogin(appId) {
+  currentApp = appId;
+  if (!apps[currentApp]) return;
+  if (currentUser && await verifyDeveloperForApp(currentUser, currentApp)) {
+    enterDashboard();
+    return;
+  }
+  $("loginTitle").textContent = apps[currentApp].title;
+  $("loginError").textContent = "";
+  $("googleLogin").disabled = false;
+  $("googleLoginLabel").textContent = "تسجيل دخول المطور عبر Google";
+  show("login");
+}
+
+function enterDashboard() {
+  selected.clear();
+  $("dashName").textContent = `مطور ${apps[currentApp].name}`;
+  $("dashTitle").textContent = `إدارة أجهزة ${apps[currentApp].name}`;
+  $("userEmailChip").textContent = currentUser?.email || "";
+  show("dashboard");
+  startLicenseListener();
+}
+
+function startLicenseListener() {
+  stopLicenseListener();
+  if (!currentApp || !currentUser) return;
+  const email = (currentUser.email || "").toLowerCase();
+  const baseCol = collection(db, "licenses");
+  const q = isMasterAdmin(currentUser)
+    ? query(baseCol, where("appKey", "==", currentApp))
+    : query(baseCol, where("appKey", "==", currentApp), where("developerEmail", "==", email));
+
+  unsubscribeLicenses = onSnapshot(
+    q,
+    (snap) => {
+      licenses = [];
+      snap.forEach((d) => {
+        const x = d.data();
+        licenses.push({
+          id: d.id,
+          appKey: x.appKey || currentApp,
+          deviceCode: x.deviceCode || "",
+          deviceModel: x.deviceModel || "",
+          ownerName: x.ownerName || "",
+          ownerUid: x.ownerUid || "",
+          developerEmail: (x.developerEmail || MASTER_ADMIN_EMAIL).toLowerCase(),
+          status: x.status || "trial",
+          startDate: x.startDate || "",
+          endDate: x.endDate || "",
+          usedCount: Number(x.usedCount ?? 0),
+          maxCount: Number(x.maxCount ?? 250),
+          activationKey: x.activationKey || ""
+        });
+      });
+      licenses.sort((a, b) => (b.startDate || "").localeCompare(a.startDate || ""));
+      draw();
+    },
+    (err) => {
+      console.error("licenses snapshot error:", err);
+      toast("تعذر قراءة قائمة الأجهزة من قاعدة البيانات.");
+    }
+  );
+}
+
+function filteredList() {
+  const q = $("search").value.toLowerCase().trim();
+  const f = $("filter").value;
+  return licenses.filter((d) => {
+    const matchText = !q || [d.deviceCode, d.deviceModel, d.ownerName, d.activationKey]
+      .join(" ")
+      .toLowerCase()
+      .includes(q);
+    const matchStatus = f === "all" || d.status === f;
+    return matchText && matchStatus;
+  });
+}
+
+function makeTextCell(text, smallText, mono = false) {
+  const td = document.createElement("td");
+  const main = document.createElement("span");
+  if (mono) main.className = "code-mono";
+  main.textContent = text;
+  td.appendChild(main);
+  if (smallText) {
+    const sm = document.createElement("small");
+    sm.textContent = smallText;
+    td.appendChild(sm);
+  }
+  return td;
+}
+
+function draw() {
+  const list = filteredList();
+  $("total").textContent = String(licenses.length);
+  $("activeN").textContent = String(licenses.filter((d) => d.status === "active").length);
+  $("stoppedN").textContent = String(licenses.filter((d) => ["stopped", "blocked"].includes(d.status)).length);
+  $("trialN").textContent = String(licenses.filter((d) => d.status === "trial").length);
+  $("shown").textContent = `${list.length} جهاز`;
+
+  const tbody = $("rows");
+  tbody.replaceChildren();
+
+  if (list.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 8;
+    td.style.textAlign = "center";
+    td.style.padding = "34px";
+    td.style.color = "#64748b";
+    td.textContent = "لا توجد أجهزة مسجّلة لهذا البرنامج بعد.";
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  } else {
+    list.forEach((d) => {
+      const tr = document.createElement("tr");
+
+      // Checkbox
+      const tdPick = document.createElement("td");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = selected.has(d.id);
+      cb.addEventListener("change", () => {
+        if (cb.checked) selected.add(d.id);
+        else selected.delete(d.id);
+        draw();
+      });
+      tdPick.appendChild(cb);
+      tr.appendChild(tdPick);
+
+      // Device model / code
+      const tdDev = document.createElement("td");
+      const b = document.createElement("b");
+      b.textContent = d.deviceModel || "جهاز Android";
+      const sm = document.createElement("small");
+      sm.textContent = d.deviceCode;
+      tdDev.append(b, sm);
+      tr.appendChild(tdDev);
+
+      // Owner
+      tr.appendChild(makeTextCell(d.ownerName || "—", d.ownerUid ? "مرتبط بحساب Google" : "بانتظار ربط الجهاز"));
+
+      // Status pill
+      const tdStatus = document.createElement("td");
+      const pill = document.createElement("span");
+      pill.className = `pill ${d.status}`;
+      pill.textContent = LABELS[d.status] || d.status;
+      tdStatus.appendChild(pill);
+      tr.appendChild(tdStatus);
+
+      // Period
+      tr.appendChild(makeTextCell(fmtDate(d.startDate), `إلى ${fmtDate(d.endDate)}`));
+
+      // Usage
+      const maxLabel = d.maxCount <= 0 ? "مفتوح" : String(d.maxCount);
+      tr.appendChild(makeTextCell(`${d.usedCount} / ${maxLabel}`));
+
+      // Activation key
+      tr.appendChild(makeTextCell(d.activationKey || "تحقق سحابي", "", true));
+
+      // Actions
+      const tdAct = document.createElement("td");
+      const actWrap = document.createElement("div");
+      actWrap.className = "actions";
+
+      const viewBtn = document.createElement("button");
+      viewBtn.type = "button";
+      viewBtn.textContent = "عرض";
+      viewBtn.addEventListener("click", () => openDetails(d));
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.textContent = "تعديل";
+      editBtn.addEventListener("click", () => openForm(d));
+
+      actWrap.append(viewBtn, editBtn);
+      tdAct.appendChild(actWrap);
+      tr.appendChild(tdAct);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  $("bulk").classList.toggle("show", selected.size > 0);
+  $("picked").textContent = String(selected.size);
+  $("all").checked = list.length > 0 && list.every((d) => selected.has(d.id));
+}
+
+function openForm(d = null) {
+  editing = d;
+  $("formTitle").textContent = d ? "تعديل بيانات الجهاز والترخيص" : "إضافة / تفعيل جهاز جديد";
+  $("fCode").value = d?.deviceCode || "";
+  $("fCode").disabled = Boolean(d);
+  $("fName").value = d?.deviceModel || "";
+  $("fOwner").value = d?.ownerName || "";
+  $("fStatus").value = d?.status || "active";
+  $("fStart").value = d?.startDate || todayIso();
+  $("fEnd").value = d?.endDate || plusDaysIso(365);
+  $("fUsed").value = String(d?.usedCount ?? 0);
+  $("fMax").value = String(d?.maxCount ?? 0);
+  $("fKey").value = d?.activationKey || (d ? "" : generateActivationKey());
+  $("formOverlay").classList.add("show");
+}
+
+function closeForm() {
+  $("formOverlay").classList.remove("show");
+  $("fCode").disabled = false;
+  editing = null;
+}
+
+function addDetailLine(container, label, value) {
+  const row = document.createElement("div");
+  row.className = "detail-row";
+  const sp = document.createElement("span");
+  sp.textContent = label;
+  const st = document.createElement("strong");
+  st.textContent = value;
+  row.append(sp, st);
+  container.appendChild(row);
+}
+
+function openDetails(d) {
+  currentDevice = d;
+  const box = $("detailText");
+  box.replaceChildren();
+  addDetailLine(box, "كود الجهاز", d.deviceCode);
+  addDetailLine(box, "اسم الجهاز", d.deviceModel || "—");
+  addDetailLine(box, "العميل", d.ownerName || "—");
+  addDetailLine(box, "الحالة", LABELS[d.status] || d.status);
+  addDetailLine(box, "بداية الاشتراك", fmtDate(d.startDate));
+  addDetailLine(box, "نهاية الاشتراك", fmtDate(d.endDate));
+  addDetailLine(box, "العمليات / الحد", `${d.usedCount} / ${d.maxCount <= 0 ? "مفتوح" : d.maxCount}`);
+  addDetailLine(box, "رمز التفعيل اليدوي", d.activationKey || "غير محدد (تحقق سحابي)");
+  addDetailLine(box, "حالة الربط بحساب Google", d.ownerUid ? "مرتبط بجهاز/حساب" : "جاهز للربط على جهاز جديد");
+
+  const act = $("detailActions");
+  act.replaceChildren();
+
+  [
+    ["active", "تفعيل", "success"],
+    ["stopped", "إيقاف", "outline"],
+    ["blocked", "حظر", "danger"],
+    ["trial", "تجريبي", "outline"]
+  ].forEach(([status, label, cls]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = cls;
+    b.textContent = label;
+    b.addEventListener("click", async () => {
+      try {
+        await updateDoc(doc(db, "licenses", d.id), {
+          status,
+          updatedAt: serverTimestamp()
+        });
+        toast(`تم تحديث الحالة إلى: ${LABELS[status]}`);
+        d.status = status;
+        openDetails(d);
+      } catch (err) {
+        console.error(err);
+        toast("تعذر تحديث الحالة.");
+      }
+    });
+    act.appendChild(b);
+  });
+
+  if (d.ownerUid) {
+    const unlinkBtn = document.createElement("button");
+    unlinkBtn.type = "button";
+    unlinkBtn.className = "outline";
+    unlinkBtn.textContent = "فك الارتباط (نقل لهاتف جديد)";
+    unlinkBtn.addEventListener("click", async () => {
+      if (!confirm("هل تريد فك ارتباط هذا الترخيص بحساب Google الحالي لتمكين العميل من تفعيله على هاتف جديد؟")) return;
+      try {
+        await updateDoc(doc(db, "licenses", d.id), {
+          ownerUid: "",
+          updatedAt: serverTimestamp()
+        });
+        d.ownerUid = "";
+        toast("تم فك الارتباط بنجاح. يمكن للعميل التفعيل الآن من جهازه الجديد.");
+        openDetails(d);
+      } catch (err) {
+        console.error(err);
+        toast("تعذر فك الارتباط.");
+      }
+    });
+    act.appendChild(unlinkBtn);
+  }
+
+  if (d.activationKey) {
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "outline";
+    copyBtn.textContent = "نسخ رمز التفعيل";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(d.activationKey);
+        toast("تم نسخ رمز التفعيل");
+      } catch {
+        toast("تعذر النسخ التلقائي");
+      }
+    });
+    act.appendChild(copyBtn);
+  }
+
+  const waBtn = document.createElement("button");
+  waBtn.type = "button";
+  waBtn.className = "success";
+  waBtn.textContent = "مشاركة عبر واتساب";
+  waBtn.addEventListener("click", () => {
+    const msg = [
+      `تم تفعيل تطبيق ${apps[currentApp].name} بنجاح ✓`,
+      `كود الجهاز: ${d.deviceCode}`,
+      d.activationKey ? `رمز التفعيل اليدوي: ${d.activationKey}` : "",
+      `الحالة: ${LABELS[d.status] || d.status}`,
+      `صالح حتى: ${fmtDate(d.endDate)}`,
+      `العمليات: ${d.maxCount <= 0 ? "مفتوح" : d.maxCount}`
+    ].filter(Boolean).join("\n");
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+  });
+  act.appendChild(waBtn);
+
+  const editBtn = document.createElement("button");
+  editBtn.type = "button";
+  editBtn.className = "primary";
+  editBtn.textContent = "تعديل";
+  editBtn.addEventListener("click", () => {
+    $("detailOverlay").classList.remove("show");
+    openForm(d);
+  });
+  act.appendChild(editBtn);
+
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "danger";
+  delBtn.textContent = "حذف";
+  delBtn.addEventListener("click", async () => {
+    if (!confirm(`هل أنت متأكد من حذف ترخيص الجهاز ${d.deviceCode} نهائياً؟`)) return;
+    try {
+      await deleteDoc(doc(db, "licenses", d.id));
+      $("detailOverlay").classList.remove("show");
+      toast("تم حذف الجهاز من السحابة");
+    } catch (err) {
+      console.error(err);
+      toast("تعذر حذف الجهاز");
+    }
+  });
+  act.appendChild(delBtn);
+
+  $("detailOverlay").classList.add("show");
+}
+
+// Event bindings
+$("backPortal").addEventListener("click", () => show("portal"));
+
+const IS_SUPPORTED_WEB_ORIGIN = location.protocol === "https:" || location.protocol === "http:";
+const PENDING_APP_STORAGE_KEY = "ryh_portal_pending_app";
+
+function fillOriginWarning(el) {
+  el.replaceChildren();
+  const title = document.createElement("b");
+  title.textContent = "تنبيه: تم فتح الملف مباشرةً من الجهاز (";
+  const proto = document.createElement("span");
+  proto.style.direction = "ltr";
+  proto.style.display = "inline-block";
+  proto.textContent = location.protocol;
+  const titleEnd = document.createElement("b");
+  titleEnd.textContent = ").";
+  const br1 = document.createElement("br");
+  const msg = document.createElement("span");
+  msg.textContent = "يمنع متصفح Chrome وخدمة Google تسجيل الدخول من رابط محلي (content:// أو file://). ";
+  const br2 = document.createElement("br");
+  const sol = document.createElement("span");
+  sol.textContent = "لإدارة التراخيص الآن: افتح «الإعدادات ← لوحة تحكم المطور» مباشرةً داخل التطبيق، أو ارفع هذا الملف على استضافة HTTPS (مثل Firebase Hosting أو GitHub Pages) وأضف النطاق ضمن النطاقات المصرّح بها.";
+  el.append(title, proto, titleEnd, br1, msg, br2, sol);
+  el.classList.remove("hidden");
+}
+
+if (!IS_SUPPORTED_WEB_ORIGIN) {
+  fillOriginWarning($("localOriginWarning"));
+  fillOriginWarning($("loginOriginWarning"));
+  $("portalConnText").textContent = "يتطلب فتح الصفحة عبر رابط HTTPS";
+} else {
+  $("googleRedirectLogin").classList.remove("hidden");
+}
+
+function authErrorToArabic(err) {
+  const code = err?.code || "";
+  switch (code) {
+    case "auth/operation-not-supported-in-this-environment":
+      return "المتصفح يمنع تسجيل دخول Google من ملف محلي (content:// أو file://). افتح الصفحة عبر رابط HTTPS أو استخدم لوحة تحكم المطور المدمجة داخل التطبيق.";
+    case "auth/unauthorized-domain":
+      return `النطاق الحالي (${location.hostname || location.protocol}) غير مضاف في النطاقات المصرّح بها داخل إعدادات Firebase Authentication.`;
+    case "auth/popup-blocked":
+      return "حظر المتصفح النافذة المنبثقة. اضغط زر «المحاولة بطريقة إعادة التوجيه» أدناه.";
+    case "auth/popup-closed-by-user":
+    case "auth/cancelled-popup-request":
+      return "تم إغلاق نافذة تسجيل الدخول قبل إكمالها.";
+    case "auth/network-request-failed":
+      return "تعذر الاتصال بخدمة Google. تحقق من الإنترنت وحاول مرة أخرى.";
+    case "timeout":
+      return "تأخرت نافذة Google في الاستجابة. جرّب زر «المحاولة بطريقة إعادة التوجيه» أو استخدم لوحة تحكم المطور داخل التطبيق.";
+    default:
+      return `تعذر تسجيل الدخول عبر Google${code ? ` (${code})` : ""}. إذا فتحت الملف من التنزيلات، استخدم رابط HTTPS أو لوحة تحكم المطور داخل التطبيق.`;
+  }
+}
+
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      const e = new Error("timeout");
+      e.code = "timeout";
+      reject(e);
+    }, ms);
+    promise.then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (err) => { clearTimeout(timer); reject(err); }
+    );
+  });
+}
+
+async function finishDeveloperSignIn(user) {
+  currentUser = user;
+  await loadPortalApps();
+  const targetApp = currentApp || sessionStorage.getItem(PENDING_APP_STORAGE_KEY);
+  if (!targetApp || !apps[targetApp]) {
+    show("portal");
+    return;
+  }
+  currentApp = targetApp;
+  sessionStorage.removeItem(PENDING_APP_STORAGE_KEY);
+  const ok = await verifyDeveloperForApp(currentUser, currentApp);
+  if (!ok) {
+    $("loginError").textContent = "هذا الحساب غير مصرح له بإدارة هذا البرنامج.";
+    await signOut(auth);
+    currentUser = null;
+    show("login");
+    return;
+  }
+  enterDashboard();
+}
+
+$("googleLogin").addEventListener("click", async () => {
+  $("loginError").textContent = "";
+  if (!IS_SUPPORTED_WEB_ORIGIN) {
+    $("loginError").textContent = authErrorToArabic({ code: "auth/operation-not-supported-in-this-environment" });
+    return;
+  }
+  $("googleLogin").disabled = true;
+  $("googleRedirectLogin").disabled = true;
+  $("googleLoginLabel").textContent = "جارٍ التحقق من حساب Google...";
+  try {
+    const result = await withTimeout(signInWithPopup(auth, provider), 25000);
+    await finishDeveloperSignIn(result.user);
+  } catch (err) {
+    console.error("Google login error:", err);
+    $("loginError").textContent = authErrorToArabic(err);
+  } finally {
+    $("googleLogin").disabled = false;
+    $("googleRedirectLogin").disabled = false;
+    $("googleLoginLabel").textContent = "تسجيل دخول المطور عبر Google";
+  }
+});
+
+$("googleRedirectLogin").addEventListener("click", async () => {
+  $("loginError").textContent = "";
+  if (!IS_SUPPORTED_WEB_ORIGIN) {
+    $("loginError").textContent = authErrorToArabic({ code: "auth/operation-not-supported-in-this-environment" });
+    return;
+  }
+  try {
+    if (currentApp) sessionStorage.setItem(PENDING_APP_STORAGE_KEY, currentApp);
+    $("googleRedirectLogin").disabled = true;
+    $("googleLogin").disabled = true;
+    await signInWithRedirect(auth, provider);
+  } catch (err) {
+    console.error("Redirect login error:", err);
+    $("loginError").textContent = authErrorToArabic(err);
+    $("googleRedirectLogin").disabled = false;
+    $("googleLogin").disabled = false;
+  }
+});
+
+$("switchApp").addEventListener("click", () => {
+  stopLicenseListener();
+  currentApp = null;
+  show("portal");
+});
+
+$("logout").addEventListener("click", async () => {
+  stopLicenseListener();
+  currentApp = null;
+  await signOut(auth);
+  currentUser = null;
+  show("portal");
+  toast("تم تسجيل الخروج");
+});
+
+$("refreshData").addEventListener("click", () => {
+  startLicenseListener();
+  toast("تم تحديث القائمة من السحابة");
+});
+
+$("addDevice").addEventListener("click", () => openForm(null));
+$("cancelForm").addEventListener("click", closeForm);
+$("genKeyBtn").addEventListener("click", () => {
+  $("fKey").value = generateActivationKey();
+});
+
+$("saveDevice").addEventListener("click", async () => {
+  const code = $("fCode").value.trim().toLowerCase();
+  const model = $("fName").value.trim().slice(0, 120);
+  const owner = $("fOwner").value.trim().slice(0, 120);
+  const status = $("fStatus").value;
+  const startDate = $("fStart").value.trim();
+  const endDate = $("fEnd").value.trim();
+  const usedCount = Math.max(0, Math.floor(Number($("fUsed").value || 0)));
+  const maxCount = Math.max(0, Math.floor(Number($("fMax").value || 0)));
+  const activationKey = $("fKey").value.trim().slice(0, 80);
+
+  if (!code || !ID_REGEX.test(code)) {
+    alert("أدخل كود جهاز صالحاً (أحرف إنجليزية وأرقام فقط، مثل e052d215556408cc).");
+    return;
+  }
+  if (!model) {
+    alert("أدخل اسم الجهاز أو الطراز.");
+    return;
+  }
+  const licenseId = `${currentApp}_${code}`;
+  const devEmail = (apps[currentApp]?.developerEmail || MASTER_ADMIN_EMAIL).toLowerCase();
+
+  try {
+    $("saveDevice").disabled = true;
+    if (editing) {
+      await updateDoc(doc(db, "licenses", editing.id), {
+        deviceModel: model,
+        ownerName: owner,
+        status,
+        startDate,
+        endDate,
+        usedCount,
+        maxCount,
+        activationKey,
+        updatedAt: serverTimestamp()
+      });
+      toast("تم تحديث بيانات الترخيص في السحابة ✓");
+    } else {
+      await setDoc(doc(db, "licenses", licenseId), {
+        appKey: currentApp,
+        deviceCode: code,
+        deviceModel: model,
+        ownerName: owner,
+        ownerUid: "",
+        developerEmail: devEmail,
+        status,
+        startDate,
+        endDate,
+        usedCount,
+        maxCount,
+        activationKey,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      toast("تمت إضافة وتفعيل الجهاز في السحابة ✓");
+    }
+    closeForm();
+  } catch (err) {
+    console.error("saveDevice error:", err);
+    alert("تعذر حفظ بيانات الجهاز. تأكد من الصلاحيات واتصالك بالإنترنت.");
+  } finally {
+    $("saveDevice").disabled = false;
+  }
+});
+
+$("closeDetails").addEventListener("click", () => $("detailOverlay").classList.remove("show"));
+
+document.querySelectorAll("[data-bulk]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const newStatus = btn.dataset.bulk;
+    const ids = Array.from(selected);
+    if (!ids.length) return;
+    try {
+      await Promise.all(
+        ids.map((id) => updateDoc(doc(db, "licenses", id), { status: newStatus, updatedAt: serverTimestamp() }))
+      );
+      selected.clear();
+      toast(`تم تحديث ${ids.length} جهاز إلى: ${LABELS[newStatus]}`);
+    } catch (err) {
+      console.error(err);
+      toast("تعذر تحديث بعض الأجهزة");
+    }
+  });
+});
+
+$("unpick").addEventListener("click", () => {
+  selected.clear();
+  draw();
+});
+
+$("all").addEventListener("change", (e) => {
+  filteredList().forEach((d) => (e.target.checked ? selected.add(d.id) : selected.delete(d.id)));
+  draw();
+});
+
+$("search").addEventListener("input", draw);
+$("filter").addEventListener("change", draw);
+$("reset").addEventListener("click", () => {
+  $("search").value = "";
+  $("filter").value = "all";
+  draw();
+});
+
+$("cancelAddProgram").addEventListener("click", () => $("addProgramOverlay").classList.remove("show"));
+$("createProgram").addEventListener("click", async () => {
+  const name = $("newProgramName").value.trim().slice(0, 100);
+  const rawKey = $("newProgramKey").value.trim().toLowerCase();
+  const email = $("newDeveloperEmail").value.trim().toLowerCase();
+  const description = $("newProgramDesc").value.trim().slice(0, 300) || `لوحة مستقلة لإدارة أجهزة برنامج ${name} وتراخيص عملائه.`;
+
+  if (!name || !email) {
+    alert("أدخل اسم البرنامج والبريد الإلكتروني للمطور.");
+    return;
+  }
+  if (!EMAIL_REGEX.test(email)) {
+    alert("أدخل بريداً إلكترونياً صحيحاً.");
+    return;
+  }
+  const appKey = rawKey || `custom_${Date.now().toString(36)}`;
+  if (!ID_REGEX.test(appKey)) {
+    alert("معرّف البرنامج يجب أن يحتوي على حروف إنجليزية وأرقام فقط بدون مسافات.");
+    return;
+  }
+  try {
+    $("createProgram").disabled = true;
+    await setDoc(doc(db, "portalApps", appKey), {
+      name,
+      title: `مطور برنامج ${name}`,
+      icon: "▣",
+      description,
+      developerEmail: email,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    $("addProgramOverlay").classList.remove("show");
+    await loadPortalApps();
+    toast("تم إنشاء البرنامج وحفظه في السحابة ✓");
+  } catch (err) {
+    console.error("createProgram error:", err);
+    alert("تعذر إنشاء البرنامج. تأكد من أنك مسجّل الدخول بحساب المطور الرئيسي.");
+  } finally {
+    $("createProgram").disabled = false;
+  }
+});
+
+if (IS_SUPPORTED_WEB_ORIGIN) {
+  getRedirectResult(auth)
+    .then((result) => {
+      if (result && result.user) {
+        return finishDeveloperSignIn(result.user);
+      }
+    })
+    .catch((err) => {
+      console.error("getRedirectResult error:", err);
+      $("loginError").textContent = authErrorToArabic(err);
+    });
+}
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  if (!IS_SUPPORTED_WEB_ORIGIN) {
+    $("portalConnText").textContent = "يتطلب فتح الصفحة عبر رابط HTTPS";
+  } else if (user) {
+    $("portalConnText").textContent = `متصل: ${user.email}`;
+  } else {
+    $("portalConnText").textContent = "متصلة بقاعدة البيانات السحابية";
+  }
+  await loadPortalApps();
+});
+
+renderPortalApps();
+</script>
+</body>
+</html>
